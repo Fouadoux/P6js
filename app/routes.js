@@ -33,11 +33,17 @@ router.post("/api/login", (req, res) => {
   }
 
   const token = generateToken(user.id);
-  return res.json({
-    token,
-    userId: user.id,
-  });
+  res.cookie("token", token, {
+    httpOnly: true,
+    sameSite: "lax",
+    maxAge: 24*60*60*1000});
+  return res.json({userId: user.id});
 });
+
+router.post("/api/logout", (req, res) => {
+  res.clearCookie("token");
+  return res.json({message:"logged out"});
+})
 
 /** ✅
  * GET /api/user-info
@@ -69,6 +75,8 @@ router.get("/api/user-info", authenticateToken, (req, res) => {
     weight: user.userInfos.weight,
     height: user.userInfos.height,
     profilePicture: user.userInfos.profilePicture,
+    weeklyGoal: user.weeklyGoal || user.goal || user.userInfos?.goal,
+    gender: user.gender || user.userInfos.gender,
   };
 
   return res.json({

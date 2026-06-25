@@ -3,9 +3,14 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 
 const router = require("./routes");
-
+const cookieParser=require("cookies-parser")
 const app = express();
-app.use(cors());
+
+app.use(cookieParser())
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+}));
 app.use(bodyParser.json());
 const port = 8000;
 
