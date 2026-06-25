@@ -3,7 +3,7 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 
 const router = require("./routes");
-const cookieParser=require("cookies-parser")
+const cookieParser=require("cookie-parser")
 const app = express();
 
 app.use(cookieParser())
