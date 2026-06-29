@@ -69,6 +69,8 @@ router.get("/api/user-info", authenticateToken, (req, res) => {
     weight: user.userInfos.weight,
     height: user.userInfos.height,
     profilePicture: user.userInfos.profilePicture,
+    gender: user.userInfos.gender,
+    weeklyGoal: user.userInfos.goal || user.weeklyGoal || user.goal ,
   };
 
   return res.json({
